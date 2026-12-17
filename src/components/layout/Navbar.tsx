@@ -153,16 +153,16 @@ export default function Navbar() {
             {nav.map((n) => (
               <Link
                 key={n.id}
-                href={`#${n.id}`}
+                href={`/#${n.id}`}
                 underline="none"
                 sx={{
                   transitionDuration: "var(--duration-normal)",
                   transitionTimingFunction: "var(--ease-standard)",
                   color:
                     active === n.id
-                      ? "rgb(var(--color-brand))"
+                      ? "rgb(var(--color-brand-fg))"
                       : "rgb(var(--color-muted))",
-                  "&:hover": { color: "rgb(var(--color-brand))" },
+                  "&:hover": { color: "rgb(var(--color-brand-fg))" },
                 }}
               >
                 {n.label}
@@ -198,9 +198,9 @@ export default function Navbar() {
             >
               <IconButton
                 ref={triggerRef}
-                aria-label="Open menu"
-                aria-haspopup="menu"
-                aria-expanded={open ? "true" : "false"}
+                aria-label={open ? "Close menu" : "Open menu"}
+                aria-controls="mobile-nav"
+                aria-expanded={open}
                 onClick={() => setOpen((v) => !v)}
                 sx={{
                   border:
@@ -215,7 +215,7 @@ export default function Navbar() {
               {open ? (
                 <Paper
                   ref={menuRef}
-                  role="menu"
+                  id="mobile-nav"
                   elevation={0}
                   sx={{
                     position: "absolute",
@@ -240,8 +240,8 @@ export default function Navbar() {
                     {nav.map((n) => (
                       <Link
                         key={n.id}
-                        href={`#${n.id}`}
-                        role="menuitem"
+                        href={`/#${n.id}`}
+                        aria-current={active === n.id ? "location" : undefined}
                         underline="none"
                         onClick={() => setOpen(false)}
                         sx={{
@@ -252,11 +252,11 @@ export default function Navbar() {
                           fontWeight: active === n.id ? 800 : 700,
                           color:
                             active === n.id
-                              ? "rgb(var(--color-brand))"
+                              ? "rgb(var(--color-brand-fg))"
                               : "rgb(var(--color-fg))",
                           "&:hover": {
                             bgcolor: "rgb(var(--color-brand) / 0.10)",
-                            color: "rgb(var(--color-brand))",
+                            color: "rgb(var(--color-brand-fg))",
                           },
                         }}
                       >
@@ -301,7 +301,7 @@ export default function Navbar() {
                 transitionTimingFunction: "var(--ease-standard)",
                 "&:hover": {
                   bgcolor: "rgb(var(--color-brand) / 0.10)",
-                  color: "rgb(var(--color-brand))",
+                  color: "rgb(var(--color-brand-fg))",
                 },
               }}
             >

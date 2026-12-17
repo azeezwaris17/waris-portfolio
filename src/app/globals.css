@@ -2,6 +2,9 @@
 @import "./styles/styles.tokens.css";
 @import "./styles/animations.css";
 
+/* Make Tailwind's `dark:` variant follow the site's theme toggle (data-theme). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
   /* Back-compat: keep these pointing at tokens */
   --background: rgb(var(--color-bg));
@@ -23,13 +26,6 @@
     "Liberation Mono", "Courier New", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b0f17;
-    --foreground: #e7eefc;
-  }
-}
-
 body {
   background: rgb(var(--color-bg));
   color: rgb(var(--color-fg));
@@ -45,15 +41,33 @@ a {
   text-decoration: none;
 }
 
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid rgb(var(--color-brand));
+  outline-offset: 2px;
+}
+
 /* ============================================
  * SCROLL BEHAVIOR
  * ============================================ */
-
 html {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
-  scroll-behavior: smooth;
-  scroll-padding-top: 2rem;
+  scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .clamp-3 {

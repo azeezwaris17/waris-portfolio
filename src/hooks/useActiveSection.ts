@@ -21,7 +21,7 @@ export function useActiveSection(sectionIds: readonly string[]) {
 
       const passed = byTop.filter((s) => s.top <= topOffset);
       if (passed.length) return passed[passed.length - 1]?.id ?? null;
-      return byTop[0]?.id ?? null;
+      return null; // still above the first section (hero): nothing is active
     };
 
     const update = () => setActive(getActiveId());

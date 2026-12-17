@@ -103,6 +103,7 @@ export default function ProjectGrid({ items }: { items: Project[] }) {
               type="button"
               onClick={() => scrollToPage(idx)}
               aria-label={`Go to projects group ${idx + 1}`}
+              aria-current={pageIndex === idx ? "true" : undefined}
               className="h-2.5 w-2.5 rounded-full transition-colors"
               style={{
                 background:

@@ -4,9 +4,11 @@ import type { Project } from "@/types/project";
 import VisibilityRoundedIcon from "@mui/icons-material/VisibilityRounded";
 import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
 import Card from "@/components/ui/Card";
-import Button from "@/components/ui/Button";
+import Button from "@mui/material/Button";
 
 export default function ProjectCard({ project }: { project: Project }) {
+  const tags = project.techStack.slice(0, 4);
+
   return (
     <Card
       component="article"
@@ -26,37 +28,34 @@ export default function ProjectCard({ project }: { project: Project }) {
       }}
       className="group"
     >
-      <Link href={`/projects/${project.slug}`} className="flex flex-1 flex-col">
-        <figure className="relative aspect-video bg-[rgb(var(--bg-subtle))]">
+      <Link
+        href={`/projects/${project.slug}`}
+        className="flex flex-1 flex-col"
+        aria-label={`${project.title}: view project details`}
+      >
+        <figure className="relative aspect-video bg-[rgb(var(--color-bg-subtle))]">
           <Image
             src={project.image}
-            alt={project.title}
+            alt={`${project.title} preview`}
             fill
-            className="object-cover"
+            className="object-cover object-top"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 420px"
           />
         </figure>
-
         <header className="flex flex-1 flex-col p-8">
           <div className="flex items-center justify-between gap-3">
-            <h3 className="text-xl font-bold text-[rgb(var(--color-fg))]">
-              {project.title}
-            </h3>
+            <h3 className="text-xl font-bold text-[rgb(var(--color-fg))]">{project.title}</h3>
             {project.badge ? (
-              <span className="rounded bg-[rgb(var(--color-brand)/0.10)] px-2 py-1 text-xs text-[rgb(var(--color-brand))]">
+              <span className="rounded bg-[rgb(var(--color-brand)/0.10)] px-2 py-1 text-xs text-[rgb(var(--color-brand-fg))]">
                 {project.badge}
               </span>
             ) : null}
           </div>
-          <p className="mt-4 clamp-3 text-sm leading-relaxed text-[rgb(var(--color-muted))]">
+          <p className="clamp-3 mt-4 text-sm leading-relaxed text-[rgb(var(--color-muted))]">
             {project.description}
           </p>
-
-          <ul
-            className="mt-auto flex flex-wrap gap-2 pt-6"
-            aria-label="Tech tags"
-          >
-            {(project.tags ?? project.techStack.slice(0, 3)).map((t) => (
+          <ul className="mt-auto flex flex-wrap gap-2 pt-6" aria-label="Tech tags">
+            {tags.map((t) => (
               <li key={t}>
                 <span
                   className="rounded px-2 py-1 text-[10px] font-bold"
@@ -73,66 +72,57 @@ export default function ProjectCard({ project }: { project: Project }) {
         </header>
       </Link>
 
-      <footer className="px-8 pb-8">
-        <nav className="flex gap-4" aria-label={`${project.title} links`}>
-          <a
-            href={project.url || undefined}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-disabled={!project.url}
-            className="flex flex-1"
-            onClick={!project.url ? (e) => e.preventDefault() : undefined}
-          >
-            <Button
-              variant="contained"
-              size="small"
-              disabled={!project.url}
-              startIcon={<VisibilityRoundedIcon sx={{ fontSize: 18 }} />}
-              sx={{
-                flex: 1,
-                width: "100%",
-                bgcolor: "rgb(var(--color-brand))",
-                "&:hover": { bgcolor: "rgb(var(--color-brand) / 0.9)" },
-                borderRadius: "var(--radius-md)",
-                fontSize: 13,
-                fontWeight: 700,
-                py: 1.1,
-              }}
-            >
-              Demo
-            </Button>
-          </a>
-          <a
-            href={project.repo || undefined}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-disabled={!project.repo}
-            className="flex flex-1"
-            onClick={!project.repo ? (e) => e.preventDefault() : undefined}
-          >
-            <Button
-              variant="outlined"
-              size="small"
-              disabled={!project.repo}
-              startIcon={<CodeRoundedIcon sx={{ fontSize: 18 }} />}
-              sx={{
-                flex: 1,
-                width: "100%",
-                borderRadius: "var(--radius-md)",
-                bgcolor: "rgb(var(--color-bg-subtle))",
-                borderColor: "rgb(var(--color-border) / var(--border-alpha))",
-                color: "rgb(var(--color-fg))",
-                fontSize: 13,
-                fontWeight: 700,
-                py: 1.1,
-                "&:hover": { bgcolor: "rgb(var(--color-bg-subtle))" },
-              }}
-            >
-              Repo
-            </Button>
-          </a>
-        </nav>
-      </footer>
+      {project.url || project.repo ? (
+        <footer className="px-8 pb-8">
+          <nav className="flex gap-4" aria-label={`${project.title} links`}>
+            {project.url ? (
+              <Button
+                component="a"
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="contained"
+                size="small"
+                startIcon={<VisibilityRoundedIcon sx={{ fontSize: 18 }} />}
+                sx={{
+                  flex: 1,
+                  bgcolor: "rgb(var(--color-brand))",
+                  color: "rgb(var(--color-brand-contrast))",
+                  "&:hover": { bgcolor: "rgb(var(--color-brand) / 0.9)" },
+                  fontSize: 13,
+                  fontWeight: 700,
+                  py: 1.1,
+                }}
+              >
+                Demo
+              </Button>
+            ) : null}
+            {project.repo ? (
+              <Button
+                component="a"
+                href={project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="outlined"
+                size="small"
+                startIcon={<CodeRoundedIcon sx={{ fontSize: 18 }} />}
+                sx={{
+                  flex: 1,
+                  bgcolor: "rgb(var(--color-bg-subtle))",
+                  borderColor: "rgb(var(--color-border) / var(--border-alpha))",
+                  color: "rgb(var(--color-fg))",
+                  fontSize: 13,
+                  fontWeight: 700,
+                  py: 1.1,
+                  "&:hover": { bgcolor: "rgb(var(--color-bg-subtle))" },
+                }}
+              >
+                Repo
+              </Button>
+            ) : null}
+          </nav>
+        </footer>
+      ) : null}
     </Card>
   );
 }

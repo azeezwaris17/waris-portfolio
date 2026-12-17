@@ -3,6 +3,7 @@ export type TechCategoryKey =
   | "backend"
   | "database"
   | "devops"
+  | "qa"
   | "data";
 
 export type TechCategory = {

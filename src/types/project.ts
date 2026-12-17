@@ -5,7 +5,7 @@ export type Project = {
   image: string;
   techStack: string[];
   badge?: string;
-  tags?: string[];
+  /** Live deployment. Omit when there is no working public demo. */
   url?: string;
   repo?: string;
 };

@@ -1,9 +1,9 @@
 /* Light theme is the default, matching the Stitch HTML. */
 :root {
   /* Typography */
-  --font-heading: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+  --font-heading: var(--font-inter), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
-  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+  --font-body: var(--font-inter), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
@@ -53,6 +53,8 @@
   --color-brand: 80 72 229;
   --color-brand-2: 80 72 229;
   --color-brand-contrast: 255 255 255;
+  /* Brand colour for TEXT: meets 4.5:1 on the page background. */
+  --color-brand-fg: 80 72 229;
 
   /* Theme: Light */
   --color-bg: 255 255 255;
@@ -84,6 +86,8 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-brand-fg: 165 180 252; /* indigo-300: readable on dark surfaces */
   /* Theme: Dark */
   --color-bg: 2 6 23; /* #020617 */
   --color-bg-subtle: 15 23 42; /* slate-900 */

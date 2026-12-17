@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import "@fontsource-variable/inter";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, buildPersonJsonLd, toJsonLdString } from "@/lib/seo";
 import MuiProvider from "@/providers/MuiProvider";
-import ReactQueryProvider from "@/providers/ReactQueryProvider";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = buildMetadata();
+
+// Runs before first paint: applies the saved theme, or the OS preference, so
+// dark-mode visitors never see a light flash.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -15,16 +24,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-[rgb(var(--color-brand))] focus:px-4 focus:py-2 focus:text-white"
+        >
+          Skip to content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: toJsonLdString(buildPersonJsonLd()) }}
+        />
         <MuiProvider>
-          <ReactQueryProvider>
-            <div className="min-h-dvh">
-              <Navbar />
-              {children}
-              <Footer />
-            </div>
-          </ReactQueryProvider>
+          <div className="min-h-dvh">
+            <Navbar />
+            {children}
+            <Footer />
+          </div>
         </MuiProvider>
       </body>
     </html>

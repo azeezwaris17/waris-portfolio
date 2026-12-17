@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Waris Azeez | Portfolio
 
-## Getting Started
+Personal portfolio for Waris Azeez, a Full-Stack Developer and Quality Management Specialist.
+Live site: <https://waris-portfolio-five.vercel.app>
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router) and React 19, TypeScript
+- MUI and Tailwind CSS 4, styled through shared design tokens (`src/app/styles/styles.tokens.css`)
+- React Hook Form and Zod for the contact form, Resend for email delivery
+- Vitest for unit tests, ESLint, GitHub Actions CI
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Resend API key for the contact form |
+| `CONTACT_TO_EMAIL` | Inbox that receives messages |
+| `CONTACT_FROM_EMAIL` | Sender address (use a verified Resend domain in production) |
+| `NEXT_PUBLIC_SITE_URL` | Public URL for canonical links, sitemap and social previews |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run lint` | ESLint |
+| `npm run type-check` | TypeScript, no emit |
+| `npm test` | Unit tests (Vitest) |
+| `npm run check` | Lint, type-check and tests together |
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/            routes, metadata, sitemap, robots, social image, /api/contact
+  components/     layout, sections, projects, ui
+  data/           site content: experience, projects, tech stack, education, certifications
+  hooks/          useTheme, useActiveSection
+  lib/            constants, SEO helpers, email, rate limiter, HTML escaping
+  providers/      MUI and Emotion setup
+public/           images and the downloadable CV
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Updating content
 
-## Deploy on Vercel
+All page content lives in `src/data`. Keep `experience.ts` in step with the CV.
+Project images live in `public/images/projects`. A test checks that every image path exists.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The CV file served by the "Download CV" button is `public/files/Waris_Azeez_CV.pdf`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contact form protections
+
+The `/api/contact` route validates input with Zod, checks that the request comes from the
+same origin, limits payload size, applies an in-memory rate limit per IP, uses a honeypot
+field, and HTML-escapes all values before building the email.
+The rate limiter is per server instance. For hard limits, back it with a shared store
+such as Upstash Redis or add a CAPTCHA.
+
+## Deployment
+
+Deployed on Vercel. Set the environment variables above in the Vercel project settings.

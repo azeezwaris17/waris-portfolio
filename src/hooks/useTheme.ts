@@ -1,20 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
-export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "light";
-    const stored = window.localStorage.getItem("theme");
-    return stored === "light" || stored === "dark" ? stored : "light";
+const subscribe = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
   });
+  return () => observer.disconnect();
+};
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+// The inline script in <head> sets data-theme before first paint, so the DOM
+// attribute is the single source of truth. No hydration mismatch, no flash.
+const getSnapshot = (): Theme =>
+  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+const getServerSnapshot = (): Theme => "light";
+
+export function useTheme() {
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  const setTheme = useCallback((next: Theme) => {
+    document.documentElement.dataset.theme = next;
+    try {
+      window.localStorage.setItem("theme", next);
+    } catch {
+      // Storage can be unavailable (private mode); the theme still applies.
+    }
+  }, []);
 
   return { theme, setTheme };
 }

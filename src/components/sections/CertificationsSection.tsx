@@ -18,12 +18,10 @@ export default function CertificationsSection() {
               gap: 2,
             }}
           >
-            <span className="font-bold text-[rgb(var(--color-fg))]">
-              {c.title}
-            </span>
-            <span className="text-right text-xs text-[rgb(100_116_139)]">
+            <span className="font-bold text-[rgb(var(--color-fg))]">{c.title}</span>
+            <span className="shrink-0 text-right text-xs text-[rgb(var(--color-muted))]">
               {c.issuer}
-              {c.year ? <span className="opacity-75"> • {c.year}</span> : null}
+              {c.year ? <span> · {c.year}</span> : null}
             </span>
           </Card>
         </li>
