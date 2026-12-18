@@ -1,107 +1,43 @@
-import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
-import Link from "@mui/material/Link";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
+import { SITE } from "@/lib/constants";
+
+const links = [
+  { label: "GitHub", href: SITE.github },
+  { label: "LinkedIn", href: SITE.linkedin },
+  { label: "Email", href: `mailto:${SITE.email}` },
+];
 
 export default function Footer() {
   return (
-    <Box
-      component="footer"
-      sx={{
-        position: "relative",
-        overflow: "hidden",
-        py: 10,
-        borderTop: "1px solid rgb(var(--color-border) / 0.10)",
-        backgroundColor: "rgb(var(--color-bg-subtle) / var(--section-alpha))",
-        color: "rgb(var(--color-muted))",
-      }}
-    >
-      <Box
-        aria-hidden="true"
-        sx={{
-          pointerEvents: "none",
-          position: "absolute",
-          inset: 0,
-          zIndex: -1,
-          background:
-            "radial-gradient(circle at 50% 50%, rgb(var(--color-brand) / 0.08) 0%, transparent 60%)",
-        }}
-      />
+    <footer className="bg-raised">
+      <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-gutter-md px-gutter-md py-6 sm:flex-row sm:items-center md:px-page-margin md:py-8">
+        <div className="flex items-center gap-gutter-sm">
+          <span
+            aria-hidden="true"
+            className="flex size-6 shrink-0 items-center justify-center bg-on-surface font-label text-label-md text-surface-lowest"
+          >
+            WA
+          </span>
+          <span className="font-body text-body-sm text-on-surface-variant">
+            © {new Date().getFullYear()} {SITE.name}. Built with Next.js &amp; TypeScript.
+          </span>
+        </div>
 
-      <Container
-        maxWidth={false}
-        sx={{
-          maxWidth: "1232px",
-        }}
-      >
-        <Stack
-          direction="row"
-          alignItems="center"
-          justifyContent="space-between"
-          spacing={{ xs: 2, md: 3 }}
-        >
-          <Stack direction="row" spacing={1} alignItems="center">
-            <Box
-              aria-hidden="true"
-              sx={{
-                borderRadius: "var(--radius-md)",
-                bgcolor: "rgb(var(--color-brand) / 0.20)",
-                px: 1,
-                py: 0.5,
-              }}
-            >
-              <Typography
-                sx={{
-                  fontSize: 12,
-                  fontWeight: 800,
-                  color: "rgb(var(--color-brand))",
-                }}
+        <nav aria-label="Social links" className="flex items-center gap-gutter-lg">
+          {links.map((l) => {
+            const external = l.href.startsWith("http");
+            return (
+              <a
+                key={l.label}
+                href={l.href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="inline-block py-2 font-label text-label-md text-on-surface-variant transition-state hover:text-primary"
               >
-                {"</>"}
-              </Typography>
-            </Box>
-            <Typography sx={{ fontWeight: 800, color: "rgb(var(--color-fg))" }}>
-              Waris Azeez
-            </Typography>
-          </Stack>
-
-          {/* <Typography sx={{ fontSize: 14, fontWeight: 600 }}>
-            © {new Date().getFullYear()} Waris Azeez | Built with Next.js &amp;
-            TypeScript
-          </Typography> */}
-
-          <Stack direction="row" spacing={{ xs: 2, md: 3 }}>
-            <Link
-              href="https://github.com/azeezwaris17"
-              target="_blank"
-              rel="noreferrer"
-              underline="hover"
-              sx={{ fontWeight: 700, color: "inherit", fontSize: 14 }}
-            >
-              GitHub
-            </Link>
-            <Link
-              href="https://linkedin.com/in/waris-azeez-134523216"
-              target="_blank"
-              rel="noreferrer"
-              underline="hover"
-              sx={{ fontWeight: 700, color: "inherit", fontSize: 14 }}
-            >
-              LinkedIn
-            </Link>
-            {/* <Link
-              href="https://twitter.com/"
-              target="_blank"
-              rel="noreferrer"
-              underline="hover"
-              sx={{ fontWeight: 700, color: "inherit", fontSize: 14 }}
-            >
-              Twitter
-            </Link> */}
-          </Stack>
-        </Stack>
-      </Container>
-    </Box>
+                {l.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </footer>
   );
 }

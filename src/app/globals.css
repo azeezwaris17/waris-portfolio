@@ -2,58 +2,173 @@
 @import "./styles/styles.tokens.css";
 @import "./styles/animations.css";
 
+/* Make Tailwind's `dark:` variant follow the site's theme toggle (data-theme). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
   /* Back-compat: keep these pointing at tokens */
-  --background: rgb(var(--color-bg));
-  --foreground: rgb(var(--color-fg));
-  --muted: rgb(var(--color-muted));
-  --card: rgb(var(--color-glass) / var(--glass-alpha));
-  --card-border: rgb(var(--color-glass-border) / var(--glass-border-alpha));
-  --accent: rgb(var(--color-brand));
-  --accent-2: rgb(var(--color-brand-2));
-  --bg-subtle: rgb(var(--color-bg-subtle));
+  --background: var(--md-surface);
+  --foreground: var(--md-on-surface);
+  --muted: var(--md-on-surface-variant);
+  --card: var(--md-surface-lowest);
+  --card-border: var(--md-outline-variant);
+  --accent: var(--md-primary);
+  --accent-2: var(--md-secondary);
+  --bg-subtle: var(--md-surface-low);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    Arial, "Noto Sans", "Liberation Sans", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
+  --font-sans: var(--font-body);
+
+  /* Fonts: font-display, font-headline, font-title, font-body, font-label */
+  --font-display: var(--font-display);
+  --font-headline: var(--font-heading);
+  --font-title: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-label: var(--font-label);
+
+  /* Colour roles: bg-surface, text-on-surface-variant, border-outline-variant, ... */
+  --color-primary: var(--md-primary);
+  --color-on-primary: var(--md-on-primary);
+  --color-primary-container: var(--md-primary-container);
+  --color-on-primary-container: var(--md-on-primary-container);
+  --color-secondary: var(--md-secondary);
+  --color-on-secondary: var(--md-on-secondary);
+  --color-secondary-container: var(--md-secondary-container);
+  --color-error: var(--md-error);
+  --color-surface: var(--md-surface);
+  --color-surface-lowest: var(--md-surface-lowest);
+  --color-surface-low: var(--md-surface-low);
+  --color-surface-container: var(--md-surface-container);
+  --color-surface-high: var(--md-surface-high);
+  --color-surface-highest: var(--md-surface-highest);
+  --color-on-surface: var(--md-on-surface);
+  --color-on-surface-variant: var(--md-on-surface-variant);
+  --color-outline: var(--md-outline);
+  --color-outline-variant: var(--md-outline-variant);
+  --color-raised: var(--md-raised);
+  --color-raised-hover: var(--md-raised-hover);
+  --color-strong: var(--md-strong);
+  --color-chip: var(--md-chip);
+  --color-media: var(--md-media);
+  --color-hover-primary: var(--md-hover-primary);
+  --color-on-hover-primary: var(--md-on-hover-primary);
+  --color-badge: var(--md-badge);
+  --color-on-badge: var(--md-on-badge);
+
+  /* Spacing: p-gutter-lg, py-section, px-page-margin, ... */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  /* Type scale */
+  --text-display-xl: 72px;
+  --text-display-xl--line-height: 76px;
+  --text-display-xl--letter-spacing: -1.5px;
+  --text-display-xl--font-weight: 400;
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 36px;
+  --text-display-xl-mobile--letter-spacing: -0.5px;
+  --text-display-xl-mobile--font-weight: 400;
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 52px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 400;
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 400;
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 34px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--letter-spacing: -0.15px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 27px;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.4px;
+  --text-label-md--font-weight: 500;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b0f17;
-    --foreground: #e7eefc;
-  }
+/* Colour-only transition used by links, buttons and chips (120ms, per design). */
+@utility transition-state {
+  transition-property: color, background-color, border-color;
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
 body {
-  background: rgb(var(--color-bg));
-  color: rgb(var(--color-fg));
+  background: var(--md-surface);
+  color: var(--md-on-surface);
   font-family: var(--font-body);
 }
 
 ::selection {
-  background: rgb(var(--color-brand) / 0.18);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* In the base layer so Tailwind utilities (text-on-primary, ...) can override it. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
 }
 
 /* ============================================
  * SCROLL BEHAVIOR
  * ============================================ */
-
 html {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
-  scroll-behavior: smooth;
-  scroll-padding-top: 2rem;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .clamp-3 {

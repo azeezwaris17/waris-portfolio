@@ -1,12 +1,14 @@
 import type { Project } from "@/types/project";
 
+// Images in /public/images/projects are screenshots of the live demos, except
+// for ClinicQueue (API only) and RentARide (not deployed), which use a title card.
 export const projects: Project[] = [
   {
     slug: "d3ntiq",
     title: "D3NTIQ",
     description:
-      "HIPAA-aligned, multi-tenant dental practice management platform with RBAC dashboards, 3D odontograms, and hybrid GraphQL/REST workflows.",
-    image: "/images/projects/d3ntiq.svg",
+      "Multi-tenant dental practice management platform with role-based dashboards, interactive 3D odontograms, real-time messaging and hybrid GraphQL/REST workflows.",
+    image: "/images/projects/d3ntiq.jpg",
     techStack: [
       "Next.js",
       "React",
@@ -22,7 +24,6 @@ export const projects: Project[] = [
       "Jest",
     ],
     badge: "SaaS",
-    tags: ["Next.js", "NestJS", "PostgreSQL", "Docker"],
     url: "https://d3ntiq-web-app-71m2.vercel.app/",
     repo: "https://github.com/azeezwaris17/d3ntiq-web-app",
   },
@@ -30,7 +31,7 @@ export const projects: Project[] = [
     slug: "clinicqueue",
     title: "ClinicQueue",
     description:
-      "Healthcare operations platform with high-concurrency patient intake, automated triage scoring, and real-time queue updates.",
+      "Healthcare operations backend with high-concurrency patient intake, automated triage scoring and real-time queue updates.",
     image: "/images/projects/clinicqueue.svg",
     techStack: [
       "TypeScript",
@@ -41,21 +42,19 @@ export const projects: Project[] = [
       "BullMQ",
       "Jest",
     ],
-    badge: "Health",
-    tags: ["Express.js", "MongoDB", "Socket.io", "Swagger"],
-    url: "https://clinic-queue-backend-0st9.onrender.com",
+    badge: "API",
     repo: "https://github.com/azeezwaris17/clinic-queue",
   },
   {
     slug: "accessgate",
     title: "AccessGate",
     description:
-      "High-integrity event ticketing and validation platform with JWT RBAC, QR code generation, and idempotent check-in workflows.",
-    image: "/images/projects/accessgate.svg",
+      "Event ticketing and access-control platform with JWT RBAC, QR code generation and an idempotent check-in validation engine.",
+    image: "/images/projects/accessgate.jpg",
     techStack: [
       "Next.js",
       "TypeScript",
-      "TailwindCSS",
+      "Tailwind CSS",
       "Material UI",
       "Express.js",
       "MongoDB",
@@ -63,31 +62,28 @@ export const projects: Project[] = [
       "Docker",
     ],
     badge: "Security",
-    tags: ["Next.js", "Zustand", "MongoDB"],
     url: "https://access-gate-gules.vercel.app/",
     repo: "https://github.com/azeezwaris17/access-gate",
   },
   {
     slug: "predictgalore-backoffice",
-    title: "PredictGalore — Backoffice",
+    title: "PredictGalore: Backoffice",
     description:
-      "Admin-facing backoffice for scheduling, managing, and publishing sports predictions with role-based controls and predictable data flow.",
-    image: "/images/projects/predictgalore.svg",
+      "Admin-facing backoffice for scheduling, managing and publishing sports predictions with role-based controls and predictable data flow.",
+    image: "/images/projects/predictgalore-backoffice.jpg",
     techStack: ["Next.js", "TypeScript", "Redux Toolkit", "Material UI"],
     badge: "Data",
-    tags: ["Next.js", "Redux", "TypeScript", "Material UI"],
     url: "https://predict-galore-admin-backoffice-liv.vercel.app/",
     repo: "https://github.com/Predict-Galore/predict-galore-back-office-web",
   },
   {
     slug: "predictgalore-frontoffice",
-    title: "PredictGalore — Frontoffice",
+    title: "PredictGalore: Frontoffice",
     description:
       "User-facing frontoffice for browsing and engaging with published sports predictions, built for performance and a clean UX.",
-    image: "/images/projects/predictgalore.svg",
-    techStack: ["Next.js", "TypeScript", "Redux Toolkit", "Material UI"],
+    image: "/images/projects/predictgalore-frontoffice.jpg",
+    techStack: ["Next.js", "TypeScript", "Redux Toolkit", "Material UI", "Recharts"],
     badge: "Data",
-    tags: ["Next.js", "Redux", "TypeScript", "Recharts"],
     url: "https://predict-galore-front-office-web.vercel.app/",
     repo: "https://github.com/Predict-Galore/predict-galore-front-office-web",
   },
@@ -95,19 +91,17 @@ export const projects: Project[] = [
     slug: "rentaride",
     title: "RentARide",
     description:
-      "Vehicle booking and reservation platform with search, availability checks, and consistent booking lifecycle transitions.",
+      "Vehicle booking and reservation platform with search, availability checks and consistent booking lifecycle transitions.",
     image: "/images/projects/rentaride.svg",
     techStack: ["Next.js", "Express.js", "MongoDB", "Tailwind CSS", "Chakra UI"],
     badge: "Marketplace",
-    tags: ["Next.js", "Tailwind CSS", "MongoDB"],
-    url: "https://github.com/azeezwaris17/rent_a_ride",
     repo: "https://github.com/azeezwaris17/rent_a_ride",
   },
   {
     slug: "luminawell",
     title: "LuminaWell",
     description:
-      "Health & wellness tracking platform for activity, hydration, mood, and weight with time-series APIs and interactive insights.",
+      "Health and wellness tracking platform for activity, hydration, mood and weight with time-series APIs and interactive insights.",
     image: "/images/projects/luminawell.svg",
     techStack: [
       "Next.js",
@@ -118,7 +112,6 @@ export const projects: Project[] = [
       "Chakra UI",
     ],
     badge: "Wellness",
-    tags: ["Next.js", "Charts", "Redux", "MongoDB"],
     url: "https://lumina-well.vercel.app/",
     repo: "https://github.com/azeezwaris17/lumina_well",
   },
@@ -126,11 +119,10 @@ export const projects: Project[] = [
     slug: "toycac24",
     title: "TOYCAC'24",
     description:
-      "Camp & conference platform supporting attendee registration, information updates, and real-time chat for high concurrency.",
+      "Camp and conference platform supporting attendee registration, information updates and real-time chat for high concurrency.",
     image: "/images/projects/toycac24.svg",
     techStack: ["Next.js", "Tailwind CSS", "Redux", "Express.js", "MongoDB"],
     badge: "Event",
-    tags: ["Next.js", "Live Chat", "Tailwind CSS", "MongoDB"],
     url: "https://toycac24v2.vercel.app/",
     repo: "https://github.com/azeezwaris17/toycac24v2",
   },

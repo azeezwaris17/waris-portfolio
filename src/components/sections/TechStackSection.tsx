@@ -1,175 +1,110 @@
-import Typography from "@mui/material/Typography";
-import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
-import DnsRoundedIcon from "@mui/icons-material/DnsRounded";
-import StorageRoundedIcon from "@mui/icons-material/StorageRounded";
-import CloudRoundedIcon from "@mui/icons-material/CloudRounded";
-import ScienceRoundedIcon from "@mui/icons-material/ScienceRounded";
-import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
+"use client";
+
+import { useState } from "react";
+import type { ReactNode } from "react";
+import AnalyticsOutlinedIcon from "@mui/icons-material/AnalyticsOutlined";
+import CloudUploadOutlinedIcon from "@mui/icons-material/CloudUploadOutlined";
+import CodeOutlinedIcon from "@mui/icons-material/CodeOutlined";
+import DnsOutlinedIcon from "@mui/icons-material/DnsOutlined";
+import StorageOutlinedIcon from "@mui/icons-material/StorageOutlined";
+import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
+import PageSection from "@/components/layout/PageSection";
+import SectionHeading from "@/components/ui/SectionHeading";
+import Tag from "@/components/ui/Tag";
 import { techStack } from "@/data/techstack";
-import Card from "@/components/ui/Card";
+import type { TechCategoryKey } from "@/types/tech";
+
+type FilterKey = "all" | "engineering" | "infra-qa" | "data";
+
+const FILTERS: { key: FilterKey; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "engineering", label: "Engineering" },
+  { key: "infra-qa", label: "DevOps & QA" },
+  { key: "data", label: "Data & Bio" },
+];
+
+const GROUP: Record<TechCategoryKey, Exclude<FilterKey, "all">> = {
+  frontend: "engineering",
+  backend: "engineering",
+  database: "engineering",
+  devops: "infra-qa",
+  qa: "infra-qa",
+  data: "data",
+};
+
+const ICON_SX = { fontSize: "inherit" } as const;
+const ICONS: Record<TechCategoryKey, ReactNode> = {
+  frontend: <CodeOutlinedIcon sx={ICON_SX} />,
+  backend: <DnsOutlinedIcon sx={ICON_SX} />,
+  database: <StorageOutlinedIcon sx={ICON_SX} />,
+  devops: <CloudUploadOutlinedIcon sx={ICON_SX} />,
+  qa: <VerifiedOutlinedIcon sx={ICON_SX} />,
+  data: <AnalyticsOutlinedIcon sx={ICON_SX} />,
+};
+
+/** Data stores some items as "A, B"; the design shows each as its own chip. */
+const splitItems = (items: string[]) =>
+  items.flatMap((item) => item.split(",").map((s) => s.trim()).filter(Boolean));
 
 export default function TechStackSection() {
-  return (
-    <Box
-      component="section"
-      id="tech"
-      sx={{
-        position: "relative",
-        overflow: "hidden",
-        py: 10,
-        scrollMarginTop: 96,
-      }}
-    >
-      <Box
-        aria-hidden="true"
-        sx={{
-          pointerEvents: "none",
-          position: "absolute",
-          inset: 0,
-          zIndex: -1,
-          background:
-            "radial-gradient(circle at 50% 50%, rgb(var(--color-brand) / 0.08) 0%, transparent 60%)",
-        }}
-      />
+  const [filter, setFilter] = useState<FilterKey>("all");
+  const visible = techStack.filter((c) => filter === "all" || GROUP[c.key] === filter);
 
-      <Container
-        maxWidth={false}
-        sx={{
-          maxWidth: "1232px",
-        }}
-      >
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
-            gap: 6,
-            alignItems: "center",
-          }}
+  return (
+    <PageSection id="stack">
+      <div className="mb-6 flex flex-col justify-between gap-gutter-md md:mb-10 md:flex-row md:items-end md:gap-gutter-lg">
+        <SectionHeading eyebrow="02 / Tech Stack" title="Tools & Capabilities" />
+
+        <div
+          role="group"
+          aria-label="Filter tech stack"
+          className="flex flex-wrap items-center gap-gutter-xs md:gap-gutter-sm"
         >
-          <Box sx={{ gridColumn: "1 / -1" }}>
-          <Typography
-            component="h2"
-            sx={{
-              fontFamily: "var(--font-heading)",
-              fontWeight: 900,
-              fontSize: { xs: 32, md: 36 },
-              letterSpacing: -0.4,
-              color: "rgb(var(--color-fg))",
-            }}
-          >
-            Tech Stack
-          </Typography>
-          <Typography
-            sx={{
-              mt: 1.5,
-              fontSize: 16,
-              color: "rgb(var(--color-muted))",
-              maxWidth: 640,
-              // mx: "auto",
-            }}
-          >
-            Building modern, performant applications using industry-leading
-            technologies across the full development lifecycle.
-          </Typography>
-          </Box>
+          {FILTERS.map((f) => {
+            const selected = filter === f.key;
+            return (
+              <button
+                key={f.key}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setFilter(f.key)}
+                className={`border px-3 py-1.5 font-label text-label-md transition-state ${
+                  selected
+                    ? "border-on-surface bg-on-surface text-surface-lowest"
+                    : "border-outline-variant bg-raised text-on-surface hover:border-on-surface"
+                }`}
+              >
+                {f.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-          <Box
-            component="ul"
-            sx={{
-              gridColumn: "1 / -1",
-              listStyle: "none",
-              p: 0,
-              m: 0,
-              display: "grid",
-              gap: 3,
-              gridTemplateColumns: {
-                xs: "1fr",
-                md: "repeat(2, 1fr)",
-                lg: "repeat(5, 1fr)",
-              },
-            }}
-          >
-            {techStack.map((c) => (
-              <Box component="li" key={c.key}>
-                <TechCard title={c.title} items={c.items} iconKey={c.key} />
-              </Box>
-            ))}
-          </Box>
-        </Box>
-      </Container>
-    </Box>
-  );
-}
-
-function iconFor(key: string) {
-  switch (key) {
-    case "frontend":
-      return <CodeRoundedIcon fontSize="small" />;
-    case "backend":
-      return <DnsRoundedIcon fontSize="small" />;
-    case "database":
-      return <StorageRoundedIcon fontSize="small" />;
-    case "devops":
-      return <CloudRoundedIcon fontSize="small" />;
-    case "data":
-      return <ScienceRoundedIcon fontSize="small" />;
-    default:
-      return <CodeRoundedIcon fontSize="small" />;
-  }
-}
-
-function borderFor(key: string) {
-  switch (key) {
-    case "frontend":
-      return "rgb(59 130 246 / 0.85)";
-    case "backend":
-      return "rgb(16 185 129 / 0.85)";
-    case "database":
-      return "rgb(168 85 247 / 0.85)";
-    case "devops":
-      return "rgb(249 115 22 / 0.85)";
-    case "data":
-      return "rgb(var(--color-brand) / 0.85)";
-    default:
-      return "rgb(var(--color-border) / var(--border-alpha))";
-  }
-}
-
-function TechCard({
-  title,
-  items,
-  iconKey,
-}: {
-  title: string;
-  items: string[];
-  iconKey: string;
-}) {
-  return (
-    <Card
-      component="article"
-      sx={{
-        p: 2,
-        borderRadius: "var(--radius-md)",
-        borderTop: `4px solid ${borderFor(iconKey)}`,
-        transitionDuration: "var(--duration-normal)",
-        transitionTimingFunction: "var(--ease-standard)",
-        "&:hover": { transform: "translateY(-2px)" },
-      }}
-    >
-      <header className="flex items-center gap-2">
-        <span aria-hidden="true" className="text-[rgb(var(--color-fg))]">
-          {iconFor(iconKey)}
-        </span>
-        <h3 className="text-sm font-bold text-[rgb(var(--color-fg))]">
-          {title}
-        </h3>
-      </header>
-      <ul className="mt-3 space-y-2 text-sm text-[rgb(var(--color-muted))]">
-        {items.map((t) => (
-          <li key={t}>{t}</li>
+      <ul className="grid grid-cols-1 items-stretch gap-gutter-md md:grid-cols-2 md:gap-gutter-lg lg:grid-cols-3">
+        {visible.map((c) => (
+          <li key={c.key}>
+            <article className="flex h-full flex-col gap-gutter-sm border border-outline-variant bg-raised p-gutter-md md:gap-gutter-md md:p-gutter-lg">
+              <header className="flex items-center justify-between border-b border-outline-variant pb-2 md:pb-3">
+                <h3 className="font-title text-title-md text-on-surface md:text-title-lg">{c.title}</h3>
+                <span
+                  aria-hidden="true"
+                  className={`text-[18px] md:text-[20px] ${c.key === "qa" ? "text-secondary" : "text-primary"}`}
+                >
+                  {ICONS[c.key]}
+                </span>
+              </header>
+              <ul className="flex flex-wrap gap-gutter-xs md:gap-gutter-sm" aria-label={`${c.title} technologies`}>
+                {splitItems(c.items).map((item) => (
+                  <li key={item}>
+                    <Tag>{item}</Tag>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </li>
         ))}
       </ul>
-    </Card>
+    </PageSection>
   );
 }

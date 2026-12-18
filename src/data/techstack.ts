@@ -1,30 +1,50 @@
 import type { TechCategory } from "@/types/tech";
 
+// Keep in sync with the technical skills in the CV (full-stack version).
 export const techStack: TechCategory[] = [
   {
     key: "frontend",
     title: "Frontend",
     items: [
       "React",
-      "Next.js",
+      "Next.js (SSR, SSG)",
       "TypeScript",
       "Tailwind CSS",
-      "Redux Toolkit",
-            "Zustand",
-      "Tanstack/React-Query",
+      "Material UI, Mantine UI",
+      "Redux Toolkit, Zustand",
+      "TanStack Query",
+      "Three.js",
       "Chart.js, Recharts",
-
+      "Responsive Design",
     ],
   },
   {
     key: "backend",
     title: "Backend",
-    items: ["Node.js", "Express.js", "Nest.js", "Jest / Vitest", "GraphQL, REST APIs" ],
+    items: [
+      "Node.js",
+      "Express.js",
+      "NestJS",
+      "GraphQL, REST APIs",
+      "JWT Auth & RBAC",
+      "Socket.io",
+      "BullMQ",
+      "Clean Architecture, SOLID",
+      "Domain-Driven Design",
+      "Multi-Tenant Systems",
+    ],
   },
   {
     key: "database",
     title: "Database",
-    items: ["PostgreSQL, Prisma", "MongoDB, Mongoose", "Supabase"],
+    items: [
+      "PostgreSQL, Prisma",
+      "MongoDB, Mongoose",
+      "Redis",
+      "Supabase",
+      "Relational Schema Design",
+      "Query Optimisation",
+    ],
   },
   {
     key: "devops",
@@ -33,7 +53,22 @@ export const techStack: TechCategory[] = [
       "Git & GitHub",
       "CI/CD (GitHub Actions)",
       "Docker",
-      "Vercel, AWS, DigitalOcean",
+      "AWS (EC2, S3)",
+      "Vercel, DigitalOcean",
+      "Linux/WSL",
+    ],
+  },
+  {
+    key: "qa",
+    title: "Testing & QA",
+    items: [
+      "Test Plans & Test Cases",
+      "Regression Testing",
+      "Release Testing",
+      "Defect Lifecycle Management",
+      "Jira, UTP",
+      "Jest, Vitest",
+      "Postman",
     ],
   },
   {
