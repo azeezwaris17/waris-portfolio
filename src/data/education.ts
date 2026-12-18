@@ -1,17 +1,18 @@
 import type { Education } from "@/types/experience";
 
+// Keep in sync with the CV (full-stack version).
 export const education: Education[] = [
   {
     school: "University of Ibadan",
-    program: "B. Sc in Zoology (Second Class Honours - Upper Division)",
+    program: "B.Sc. Zoology, Second Class Honours (Upper Division)",
     start: "2018",
     end: "2024",
     description:
       "Foundational training in scientific methodology, complex biological systems, and data-driven research which informs my current systems approach to software engineering.",
   },
   {
-    school: "National Youth Service Corps (NYSC)",
-    program: "Jogadek Farm, Ogun State",
+    school: "Jogadek Farm, Ogun State",
+    program: "National Youth Service Corps (NYSC)",
     start: "2024",
     end: "2025",
     description:

@@ -1,19 +1,28 @@
-/* Light theme is the default, matching the Stitch HTML. */
+/*
+ * Design tokens. Source of truth: the Stitch screens in /portfolio/screens.
+ *
+ * Two layers:
+ *  1. --md-*      semantic colour roles (hex), switched by [data-theme="dark"].
+ *                 Exposed to Tailwind in globals.css (bg-surface, text-primary, ...).
+ *  2. --color-*   legacy RGB triplets, kept so the MUI theme and the project
+ *                 detail page keep working. They point at the same palette.
+ */
 :root {
-  /* Typography */
+  /* Typography (families are injected by next/font in layout.tsx) */
   --font-heading: var(--font-inter), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
   --font-body: var(--font-inter), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
-
+  --font-display: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-label: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+  --font-mono: var(--font-label);
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-bold: 700;
   --font-weight-extrabold: 800;
 
-  /* Spacing */
+  /* Legacy spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-4: 1rem;
@@ -23,94 +32,138 @@
   --space-24: 6rem;
 
   /* Containers */
-  --container-max: 80rem; /* 1280px */
+  --container-max: 75rem; /* 1200px */
   --container-pad-mobile: 1rem;
-  --container-pad-desktop: 2rem;
+  --container-pad-desktop: 1.5rem;
 
-  /* Radius */
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-full: 9999px;
+  /* The design is square: no rounded corners anywhere. */
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-full: 0px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.25);
-  --shadow-md: 0 10px 25px -15px rgb(0 0 0 / 0.55);
-
-  /* Blur */
-  --blur-backdrop: 12px;
+  /* The design is flat: separation comes from borders, not shadows. */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --blur-backdrop: 0px;
 
   /* Motion */
-  --duration-fast: 150ms;
-  --duration-normal: 300ms;
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- Light theme ---------- */
+  color-scheme: light;
+  --md-primary: #0037b0;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #1d4ed8;
+  --md-on-primary-container: #cad3ff;
+  --md-secondary: #ba0035;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #e21e49;
+  --md-on-secondary-container: #fffbff;
+  --md-tertiary: #7f2500;
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-surface: #faf8ff;
+  --md-surface-lowest: #ffffff;
+  --md-surface-low: #f3f2fe;
+  --md-surface-container: #ededf9;
+  --md-surface-high: #e8e7f3;
+  --md-surface-highest: #e2e1ed;
+  --md-on-surface: #1a1b23;
+  --md-on-surface-variant: #434655;
+  --md-outline: #747686;
+  --md-outline-variant: #c4c5d7;
+  --md-inverse-surface: #2e3039;
+  --md-inverse-on-surface: #f0f0fb;
 
   /*
-    Colors are stored as RGB triplets so Tailwind can use:
-    rgb(var(--color-*) / <alpha-value>)
-  */
+   * Roles whose value differs by theme in the design (not a plain palette swap).
+   * raised:  cards, forms, footer and alternating bands
+   * strong:  high-emphasis borders (portrait frame, flagship card, form)
+   * chip:    tag background; media: image placeholder background
+   */
+  --md-raised: #ffffff;
+  --md-raised-hover: #f3f2fe;
+  --md-strong: #1a1b23;
+  --md-chip: #f3f2fe;
+  --md-media: #f3f2fe;
+  --md-hover-primary: #1d4ed8;
+  --md-on-hover-primary: #ffffff;
+  --md-badge: #0037b0; /* flagship badge fill (desktop only; mobile is outlined) */
+  --md-on-badge: #ffffff;
 
-  /* Brand (Stitch: primary #5048e5) */
-  --color-brand: 80 72 229;
-  --color-brand-2: 80 72 229;
+  /* Legacy RGB triplets */
+  --color-brand: 0 55 176;
+  --color-brand-2: 186 0 53;
   --color-brand-contrast: 255 255 255;
-  /* Brand colour for TEXT: meets 4.5:1 on the page background. */
-  --color-brand-fg: 80 72 229;
-
-  /* Theme: Light */
-  --color-bg: 255 255 255;
-  --color-bg-subtle: 249 250 251; /* slate-50 */
+  --color-brand-fg: 0 55 176;
+  --color-bg: 250 248 255;
+  --color-bg-subtle: 243 242 254;
   --section-alpha: 1;
-  --color-fg: 15 23 42; /* slate-900 */
-  --color-muted: 71 85 105; /* slate-600 */
-
-  --color-border: 0 0 0;
-  --border-alpha: 0.05;
-
-  /* Glass/surface */
+  --color-fg: 26 27 35;
+  --color-muted: 67 70 85;
+  --color-border: 196 197 215;
+  --border-alpha: 1;
   --color-glass: 255 255 255;
-  --glass-alpha: 0.70;
-  --glass-border: 0 0 0;
-  --glass-border-alpha: 0.05;
-
-  --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05),
-    0 2px 4px -2px rgb(0 0 0 / 0.05);
-  --shadow-md: 0 12px 30px -18px rgb(0 0 0 / 0.22);
-
-  --color-input: 255 255 255;
+  --glass-alpha: 1;
+  --glass-border: 196 197 215;
+  --glass-border-alpha: 1;
+  --color-input: 250 248 255;
   --input-alpha: 1;
-
-  /* Tags / chips in project cards */
-  --color-tag-bg: 15 23 42;
+  --color-tag-bg: 237 237 249;
   --tag-alpha: 1;
-  --color-tag-fg: 203 213 225; /* slate-300 */
+  --color-tag-fg: 26 27 35;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-brand-fg: 165 180 252; /* indigo-300: readable on dark surfaces */
-  /* Theme: Dark */
-  --color-bg: 2 6 23; /* #020617 */
-  --color-bg-subtle: 15 23 42; /* slate-900 */
-  --section-alpha: 0.30;
-  --color-fg: 241 245 249; /* slate-100 */
-  --color-muted: 148 163 184; /* slate-400 */
+  --md-primary: #b7c4ff;
+  --md-on-primary: #002682;
+  --md-primary-container: #1d4ed8;
+  --md-on-primary-container: #cad3ff;
+  --md-secondary: #ffb3b6;
+  --md-on-secondary: #68001a;
+  --md-secondary-container: #cc003c;
+  --md-on-secondary-container: #ffdcdc;
+  --md-tertiary: #ffb59c;
+  --md-error: #ffb4ab;
+  --md-on-error: #690005;
+  --md-surface: #11131b;
+  --md-surface-lowest: #0c0e16;
+  --md-surface-low: #1a1b23;
+  --md-surface-container: #1e1f27;
+  --md-surface-high: #282932;
+  --md-surface-highest: #33343d;
+  --md-on-surface: #e2e1ed;
+  --md-on-surface-variant: #c4c5d7;
+  --md-outline: #8e90a0;
+  --md-outline-variant: #434655;
+  --md-inverse-surface: #e2e1ed;
+  --md-inverse-on-surface: #2e3039;
 
-  --color-border: 255 255 255;
-  --border-alpha: 0.10;
+  --md-raised: #1a1b23;
+  --md-raised-hover: #282932;
+  --md-strong: #8e90a0;
+  --md-chip: #1e1f27;
+  --md-media: #0c0e16;
+  --md-hover-primary: #2151da;
+  --md-on-hover-primary: #e2e1ed;
+  --md-badge: transparent;
+  --md-on-badge: #b7c4ff;
 
-  /* Glass/surface (rgba(30,41,59,0.4)) */
-  --color-glass: 30 41 59; /* slate-800 */
-  --glass-alpha: 0.40;
-  --glass-border: 255 255 255;
-  --glass-border-alpha: 0.10;
-
-  --shadow-sm: 0 10px 30px -20px rgb(0 0 0 / 0.60);
-  --shadow-md: 0 22px 60px -40px rgb(0 0 0 / 0.75);
-
-  --color-input: 15 23 42;
-  --input-alpha: 0.50;
-
-  --color-tag-bg: 15 23 42;
-  --tag-alpha: 1;
-  --color-tag-fg: 203 213 225;
+  --color-brand: 183 196 255;
+  --color-brand-2: 255 179 182;
+  --color-brand-contrast: 0 38 130;
+  --color-brand-fg: 183 196 255;
+  --color-bg: 17 19 27;
+  --color-bg-subtle: 26 27 35;
+  --color-fg: 226 225 237;
+  --color-muted: 196 197 215;
+  --color-border: 67 70 85;
+  --color-glass: 12 14 22;
+  --glass-border: 67 70 85;
+  --color-input: 17 19 27;
+  --color-tag-bg: 40 41 50;
+  --color-tag-fg: 226 225 237;
 }

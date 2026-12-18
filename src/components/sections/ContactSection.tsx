@@ -1,18 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Typography from "@mui/material/Typography";
-import MailOutlineRoundedIcon from "@mui/icons-material/MailOutlineRounded";
+import type { ReactNode } from "react";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
-import SendRoundedIcon from "@mui/icons-material/SendRounded";
+import MailOutlinedIcon from "@mui/icons-material/MailOutlined";
+import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Section from "@/components/layout/Section";
-import Card from "@/components/ui/Card";
-import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
-import TextArea from "@/components/ui/TextArea";
+import PageSection from "@/components/layout/PageSection";
 import { SITE } from "@/lib/constants";
 
 type ContactPayload = {
@@ -30,6 +26,9 @@ const STATUS_TEXT: Record<Exclude<Status, "idle" | "sending">, string> = {
   error: "Something went wrong. Please try again, or email me directly.",
   "rate-limited": "Too many messages in a short time. Please try again later.",
 };
+
+const INPUT =
+  "w-full rounded-none border border-outline-variant bg-surface px-3 py-2.5 font-body md:px-3.5 text-body-md text-on-surface placeholder:text-outline transition-state focus:border-primary focus:outline-none aria-[invalid=true]:border-error";
 
 export default function ContactSection() {
   const [status, setStatus] = useState<Status>("idle");
@@ -75,78 +74,47 @@ export default function ContactSection() {
   const sending = status === "sending";
 
   return (
-    <Section id="contact">
-      <Card component="div" sx={{ borderRadius: 24, p: { xs: 4, md: 8 } }}>
-        <div className="grid gap-16 lg:grid-cols-2">
-          <header>
-            <Typography
-              component="h2"
-              sx={{
-                fontFamily: "var(--font-heading)",
-                fontWeight: 900,
-                fontSize: { xs: 32, md: 36 },
-                color: "rgb(var(--color-fg))",
-              }}
+    <PageSection id="contact">
+      <div className="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12 lg:gap-gutter-xl">
+        <div className="flex flex-col justify-between gap-gutter-lg lg:col-span-5">
+          <div className="flex flex-col gap-gutter-sm md:gap-gutter-md">
+            <span className="font-label text-label-md uppercase text-primary">07 / Contact</span>
+            <h2 className="text-balance font-display text-display-lg-mobile text-on-surface md:text-display-lg">
+              Let&apos;s build something extraordinary together.
+            </h2>
+            <p className="text-pretty font-body text-body-sm text-on-surface-variant md:text-body-md">
+              Whether you have a specific project in mind, a full-stack or QA role to
+              discuss, or want to collaborate on software quality, bioinformatics, and data
+              systems, I&apos;m open to connecting.
+            </p>
+          </div>
+
+          <address className="flex flex-col gap-gutter-sm not-italic lg:border-t lg:border-outline-variant lg:pt-6">
+            <ContactRow
+              icon={<MailOutlinedIcon sx={{ fontSize: 20 }} />}
+              iconClass="text-primary"
+              label="Email"
+              href={`mailto:${SITE.email}`}
             >
-              Let&apos;s build something{" "}
-              <span
-                style={{
-                  color: "rgb(var(--color-brand-fg))",
-                  textDecoration: "underline",
-                  textUnderlineOffset: "8px",
-                }}
-              >
-                extraordinary
-              </span>{" "}
-              together.
-            </Typography>
-            <Typography sx={{ mt: 2, fontSize: 18, color: "rgb(var(--color-muted))" }}>
-              Whether you have a specific project in mind, a role to discuss, or
-              just want to talk about software quality, bioinformatics and the
-              future of tech, I&apos;m always open to connecting.
-            </Typography>
+              {SITE.email}
+            </ContactRow>
+            <ContactRow
+              icon={<LocationOnOutlinedIcon sx={{ fontSize: 20 }} />}
+              iconClass="text-secondary"
+              label="Location"
+            >
+              {SITE.location}
+            </ContactRow>
+          </address>
+        </div>
 
-            <address className="mt-12 not-italic">
-              <ul className="space-y-6">
-                <li className="flex items-center gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="grid size-12 place-items-center rounded-xl bg-[rgb(var(--color-brand)/0.10)] text-[rgb(var(--color-brand-fg))]"
-                  >
-                    <MailOutlineRoundedIcon />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-tighter text-[rgb(var(--color-muted))]">
-                      Email me
-                    </p>
-                    <a
-                      className="font-bold text-[rgb(var(--color-fg))] hover:text-[rgb(var(--color-brand-fg))]"
-                      href={`mailto:${SITE.email}`}
-                    >
-                      {SITE.email}
-                    </a>
-                  </div>
-                </li>
-                <li className="flex items-center gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="grid size-12 place-items-center rounded-xl bg-[rgb(var(--color-brand)/0.10)] text-[rgb(var(--color-brand-fg))]"
-                  >
-                    <LocationOnOutlinedIcon />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-tighter text-[rgb(var(--color-muted))]">
-                      Location
-                    </p>
-                    <p className="font-bold text-[rgb(var(--color-fg))]">{SITE.location}</p>
-                  </div>
-                </li>
-              </ul>
-            </address>
-          </header>
-
-          <form onSubmit={onSubmit} className="space-y-6" noValidate>
-            <fieldset className="space-y-6" disabled={sending}>
+        <div className="flex flex-col lg:col-span-7">
+          <form
+            onSubmit={onSubmit}
+            noValidate
+            className="flex flex-1 flex-col border border-strong bg-raised p-gutter-md md:p-gutter-lg lg:p-gutter-xl"
+          >
+            <fieldset className="flex min-w-0 flex-1 flex-col gap-gutter-md md:gap-gutter-lg" disabled={sending}>
               <legend className="sr-only">Send a message</legend>
 
               {/* Honeypot field: hidden from humans, attractive to bots. */}
@@ -158,111 +126,131 @@ export default function ContactSection() {
                 {...register("website")}
               />
 
-              <div className="grid gap-6 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-2">
                 <Field id="contact-name" label="Full Name" error={errors.name?.message}>
-                  <Input
+                  <input
                     id="contact-name"
+                    type="text"
                     autoComplete="name"
-                    placeholder="John Doe"
-                    error={Boolean(errors.name)}
+                    placeholder="Ada Lovelace"
+                    aria-invalid={Boolean(errors.name)}
+                    className={INPUT}
                     {...register("name")}
-                    sx={inputSx}
                   />
                 </Field>
                 <Field id="contact-email" label="Email Address" error={errors.email?.message}>
-                  <Input
+                  <input
                     id="contact-email"
-                    autoComplete="email"
-                    placeholder="john@example.com"
                     type="email"
-                    error={Boolean(errors.email)}
+                    autoComplete="email"
+                    placeholder="ada@company.com"
+                    aria-invalid={Boolean(errors.email)}
+                    className={INPUT}
                     {...register("email")}
-                    sx={inputSx}
                   />
                 </Field>
               </div>
 
-              <Field id="contact-message" label="Your Message" error={errors.message?.message}>
-                <TextArea
+              <Field
+                id="contact-message"
+                label="Your Message"
+                error={errors.message?.message}
+                grow
+              >
+                <textarea
                   id="contact-message"
-                  placeholder="What's on your mind?"
-                  rows={4}
-                  error={Boolean(errors.message)}
+                  rows={5}
+                  placeholder="Tell me about your project, team, or role..."
+                  aria-invalid={Boolean(errors.message)}
+                  className={`${INPUT} min-h-32 flex-1 resize-none`}
                   {...register("message")}
-                  sx={inputSx}
                 />
               </Field>
 
-              <Button
-                type="submit"
-                fullWidth
-                variant="contained"
-                disabled={sending}
-                endIcon={<SendRoundedIcon fontSize="small" />}
-                sx={{
-                  bgcolor: "rgb(var(--color-brand))",
-                  "&:hover": { bgcolor: "rgb(var(--color-brand) / 0.9)" },
-                  color: "white",
-                  fontWeight: 800,
-                  py: 2,
-                  borderRadius: "var(--radius-lg)",
-                  boxShadow: "0 18px 30px -22px rgb(var(--color-brand) / 0.60)",
-                }}
-              >
-                {sending ? "Sending..." : "Send Message"}
-              </Button>
-
-              <p
-                role="status"
-                aria-live="polite"
-                className={[
-                  "min-h-5 text-sm",
-                  status === "ok"
-                    ? "text-emerald-700 dark:text-emerald-400"
-                    : "text-rose-700 dark:text-rose-400",
-                ].join(" ")}
-              >
-                {status === "idle" || status === "sending" ? "" : STATUS_TEXT[status]}
-              </p>
+              <div className="flex flex-col gap-gutter-md md:flex-row md:flex-wrap md:items-center md:justify-between">
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className="inline-flex w-full items-center justify-center gap-gutter-sm border border-primary bg-primary px-5 py-3 font-label text-label-lg text-on-primary transition-state hover:bg-hover-primary hover:text-on-hover-primary disabled:opacity-60 md:w-auto md:px-6"
+                >
+                  {sending ? "Sending..." : "Send Message"}
+                  <SendOutlinedIcon aria-hidden="true" sx={{ fontSize: 18 }} />
+                </button>
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={`font-label text-label-md empty:-mt-gutter-md md:min-h-5 md:empty:mt-0 ${
+                    status === "ok" ? "text-primary" : "text-error"
+                  }`}
+                >
+                  {status === "idle" || status === "sending" ? "" : STATUS_TEXT[status]}
+                </p>
+              </div>
             </fieldset>
           </form>
         </div>
-      </Card>
-    </Section>
+      </div>
+    </PageSection>
   );
 }
 
-const inputSx = {
-  "& .MuiInputBase-root": { borderRadius: "var(--radius-lg)" },
-  "& .MuiOutlinedInput-notchedOutline": {
-    borderColor: "rgb(var(--color-border) / 0.12)",
-  },
-  "& .MuiInputBase-input": { color: "rgb(var(--color-fg))" },
-} as const;
+function ContactRow({
+  icon,
+  iconClass,
+  label,
+  href,
+  children,
+}: {
+  icon: ReactNode;
+  iconClass: string;
+  label: string;
+  href?: string;
+  children: ReactNode;
+}) {
+  const classes =
+    "flex items-center gap-gutter-md border border-outline-variant bg-raised p-3";
+  const body = (
+    <>
+      <span aria-hidden="true" className={iconClass}>
+        {icon}
+      </span>
+      <span className="flex flex-col">
+        <span className="font-label text-label-md uppercase text-on-surface-variant">{label}</span>
+        <span className="font-title text-title-md text-on-surface">{children}</span>
+      </span>
+    </>
+  );
+
+  return href ? (
+    <a href={href} className={`${classes} transition-state hover:border-on-surface`}>
+      {body}
+    </a>
+  ) : (
+    <div className={classes}>{body}</div>
+  );
+}
 
 function Field({
   id,
   label,
   error,
+  grow = false,
   children,
 }: {
   id: string;
   label: string;
   error?: string;
-  children: React.ReactNode;
+  /** Let this field take the spare height of the form (used for the message box). */
+  grow?: boolean;
+  children: ReactNode;
 }) {
   return (
-    <div className="space-y-2">
-      <label
-        htmlFor={id}
-        className="text-xs font-bold uppercase text-[rgb(var(--color-muted))]"
-      >
+    <div className={`flex flex-col gap-gutter-xs ${grow ? "flex-1" : ""}`}>
+      <label htmlFor={id} className="font-label text-label-md uppercase text-on-surface">
         {label}
       </label>
       {children}
-      {error ? (
-        <p className="mt-1 text-xs text-rose-700 dark:text-rose-400">{error}</p>
-      ) : null}
+      {error ? <p className="font-label text-label-md text-error">{error}</p> : null}
     </div>
   );
 }

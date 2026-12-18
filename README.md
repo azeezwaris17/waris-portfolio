@@ -56,7 +56,7 @@ public/           images and the downloadable CV
 All page content lives in `src/data`. Keep `experience.ts` in step with the CV.
 Project images live in `public/images/projects`. A test checks that every image path exists.
 
-The CV file served by the "Download CV" button is `public/files/Waris_Azeez_CV.pdf`.
+The "Download CV" menu in the hero offers the four PDFs listed in `CV_DOWNLOADS` (`src/lib/constants.ts`); the files live in `public/files`. Re-copy them from the CV folders whenever a CV changes.
 
 ## Contact form protections
 

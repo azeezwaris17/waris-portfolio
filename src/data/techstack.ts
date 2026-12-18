@@ -1,12 +1,13 @@
 import type { TechCategory } from "@/types/tech";
 
+// Keep in sync with the technical skills in the CV (full-stack version).
 export const techStack: TechCategory[] = [
   {
     key: "frontend",
     title: "Frontend",
     items: [
       "React",
-      "Next.js",
+      "Next.js (SSR, SSG)",
       "TypeScript",
       "Tailwind CSS",
       "Material UI, Mantine UI",
@@ -14,6 +15,7 @@ export const techStack: TechCategory[] = [
       "TanStack Query",
       "Three.js",
       "Chart.js, Recharts",
+      "Responsive Design",
     ],
   },
   {
@@ -27,6 +29,9 @@ export const techStack: TechCategory[] = [
       "JWT Auth & RBAC",
       "Socket.io",
       "BullMQ",
+      "Clean Architecture, SOLID",
+      "Domain-Driven Design",
+      "Multi-Tenant Systems",
     ],
   },
   {
@@ -37,6 +42,8 @@ export const techStack: TechCategory[] = [
       "MongoDB, Mongoose",
       "Redis",
       "Supabase",
+      "Relational Schema Design",
+      "Query Optimisation",
     ],
   },
   {
@@ -46,7 +53,9 @@ export const techStack: TechCategory[] = [
       "Git & GitHub",
       "CI/CD (GitHub Actions)",
       "Docker",
-      "Vercel, AWS, DigitalOcean",
+      "AWS (EC2, S3)",
+      "Vercel, DigitalOcean",
+      "Linux/WSL",
     ],
   },
   {
@@ -55,7 +64,9 @@ export const techStack: TechCategory[] = [
     items: [
       "Test Plans & Test Cases",
       "Regression Testing",
-      "Defect Management (Jira)",
+      "Release Testing",
+      "Defect Lifecycle Management",
+      "Jira, UTP",
       "Jest, Vitest",
       "Postman",
     ],
