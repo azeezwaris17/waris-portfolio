@@ -31,7 +31,7 @@ export const projects: Project[] = [
     slug: "clinicqueue",
     title: "ClinicQueue",
     description:
-      "Patient intake, triage and queue API with rule-based triage scoring, a status-validated queue and duplicate-entry protection.",
+      "Patient intake, triage and queue API with transactional check-in, rule-based triage scoring, a status-validated queue, centralised error handling and Jest and Supertest tests.",
     image: "/images/projects/clinicqueue.svg",
     techStack: [
       "TypeScript",
@@ -40,9 +40,11 @@ export const projects: Project[] = [
       "Mongoose",
       "Zod",
       "JWT",
+      "Helmet",
       "Swagger",
       "Jest",
       "Supertest",
+      "Render",
     ],
     badge: "API",
     repo: "https://github.com/azeezwaris17/clinic-queue",
@@ -73,7 +75,7 @@ export const projects: Project[] = [
     description:
       "Admin-facing backoffice for scheduling, managing and publishing sports predictions with role-based controls and predictable data flow.",
     image: "/images/projects/predictgalore-backoffice.jpg",
-    techStack: ["Next.js", "TypeScript", "Redux Toolkit", "Material UI"],
+    techStack: ["Next.js", "TypeScript", "Material UI", "TanStack Query", "Zustand", "React Hook Form", "Zod", "Recharts"],
     badge: "Data",
     url: "https://predict-galore-admin-backoffice-liv.vercel.app/",
     repo: "https://github.com/Predict-Galore/predict-galore-back-office-web",
@@ -84,7 +86,7 @@ export const projects: Project[] = [
     description:
       "User-facing frontoffice for browsing and engaging with published sports predictions, built for performance and a clean UX.",
     image: "/images/projects/predictgalore-frontoffice.jpg",
-    techStack: ["Next.js", "TypeScript", "Redux Toolkit", "Material UI", "Recharts"],
+    techStack: ["Next.js", "TypeScript", "Material UI", "Tailwind CSS", "TanStack Query", "Zustand", "React Hook Form", "Zod"],
     badge: "Data",
     url: "https://predict-galore-front-office-web.vercel.app/",
     repo: "https://github.com/Predict-Galore/predict-galore-front-office-web",
@@ -123,7 +125,7 @@ export const projects: Project[] = [
     description:
       "Camp and conference platform supporting attendee registration, information updates and real-time chat for high concurrency.",
     image: "/images/projects/toycac24.svg",
-    techStack: ["Next.js", "Tailwind CSS", "Redux", "Express.js", "MongoDB"],
+    techStack: ["Next.js", "Tailwind CSS", "Redux Toolkit", "Express.js", "MongoDB"],
     badge: "Event",
     url: "https://toycac24v2.vercel.app/",
     repo: "https://github.com/azeezwaris17/toycac24v2",
