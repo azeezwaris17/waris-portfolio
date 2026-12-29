@@ -2,7 +2,7 @@ import type { Experience } from "@/types/experience";
 // Keep in sync with the CV (full-stack version).
 export const experience: Experience[] = [
   {
-    title: "Quality Management (QM) Specialist",
+    title: "Quality Management Specialist (Test Engineer – Communication Team)",
     company: "Transsion Holdings",
     start: "May 2026",
     end: "Dec 2026",
@@ -26,12 +26,12 @@ export const experience: Experience[] = [
       "Multi-tenant dental management platform, built across the frontend and backend.",
     highlights: [
       "Worked across the frontend and backend of a multi-tenant dental management platform, with Next.js, React and TypeScript on the client and NestJS, GraphQL, PostgreSQL and Prisma ORM on the server.",
-      "Separated patient, provider, staff and admin access with JWT authentication, OTP verification and role-based access control, enforced in the API and again in Next.js middleware that redirects each role away from routes it should not see.",
+      "Separated patient, provider, staff and admin access with JWT authentication, OTP verification and role-based access control enforced by server-side guards in the API; Next.js middleware only redirects users to their dashboards.",
       "Delivered modules for patient registration, appointment scheduling, triage, clinical documentation, treatment planning and patient records, each split into domain, infrastructure and presentation layers so features could change independently.",
       "Built real-time messaging, notifications and an interactive 3D odontogram, loading the Three.js model client-side only with a dynamic import so pages that don't use it skip the 3D bundle; fetched and cached GraphQL data with Apollo Client.",
       "Containerised the backend and frontend with multi-stage Docker builds (standalone Next.js output, non-root user, health check); production runs on a DigitalOcean Droplet behind nginx with Let's Encrypt TLS.",
-      "Added Stripe Checkout for the appointment confirmation fee: a signature-verified webhook moves the appointment from awaiting payment to confirmed and notifies the patient, and an expired session returns it to pending.",
-      "Wrote 413 backend unit tests in Jest (48 suites) and integration tests against real Postgres and Redis containers; Playwright end-to-end tests cover frontend navigation, symptom assessment and provider search.",
+      "Added Stripe Checkout for the appointment confirmation fee and handled its signature-verified completion and expiration webhooks, updating appointment payment states and notifying patients of successful confirmations.",
+      "Developed and maintained a backend test suite of 413 Jest unit tests across 48 suites, alongside integration tests against PostgreSQL and Redis containers, plus Playwright end-to-end tests.",
       "Set up a GitHub Actions pipeline that runs lint, type checks and all tests on every push, then pushes Docker images to DigitalOcean Container Registry, applies Prisma migrations and fails the deploy if health checks fail.",
     ],
     tech: [
