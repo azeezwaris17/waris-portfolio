@@ -7,7 +7,7 @@ export const experience: Experience[] = [
     start: "May 2026",
     end: "Dec 2026",
     summary:
-      "Software release and field validation of mobile devices in the SSA Regional Testing Department, Nigeria.",
+      "Full-time, on-site. Software release and field validation of mobile devices in the SSA Regional Testing Department, Nigeria.",
     highlights: [
       "Validated mobile device software releases and OTA updates through smoke, functional and regression test cycles before regional rollout.",
       "Reproduced and isolated defects from device logs and test results, then documented them in Jira and UTP with exact reproduction steps, logs, screenshots and severity so R&D engineers could fix them.",
@@ -20,15 +20,15 @@ export const experience: Experience[] = [
   {
     title: "Full-Stack Developer",
     company: "D3NTIQ",
-    start: "Nov 2025",
-    end: "Apr 2026",
+    start: "Dec 2025",
+    end: "Jul 2026",
     summary:
-      "Multi-tenant dental management platform, built across the frontend and backend.",
+      "Remote contract. Dental practice management platform.",
     highlights: [
-      "Worked across the frontend and backend of a multi-tenant dental management platform, with Next.js, React and TypeScript on the client and NestJS, GraphQL, PostgreSQL and Prisma ORM on the server.",
-      "Separated patient, provider, staff and admin access with JWT authentication, OTP verification and role-based access control enforced by server-side guards in the API; Next.js middleware only redirects users to their dashboards.",
-      "Delivered modules for patient registration, appointment scheduling, triage, clinical documentation, treatment planning and patient records, each split into domain, infrastructure and presentation layers so features could change independently.",
-      "Built real-time messaging, notifications and an interactive 3D odontogram, loading the Three.js model client-side only with a dynamic import so pages that don't use it skip the 3D bundle; fetched and cached GraphQL data with Apollo Client.",
+      "Worked across the frontend and backend of a dental practice platform, with Next.js, React and TypeScript on the client and NestJS, GraphQL, PostgreSQL and Prisma ORM on the server.",
+      "Separated patient, provider and super-admin access with JWT authentication, OTP-based password reset and role-based access control enforced by server-side guards in the API; Next.js middleware only redirects users to their dashboards.",
+      "Delivered modules for registration and sign-in, appointment booking and management, symptom assessment with treatment recommendations, provider discovery, notifications and admin management, organised as use-case services behind the GraphQL API.",
+      "Built in-app notifications and a five-step symptom assessment on an interactive 2D dental map, with a three.js 3D tooth model prototyped for the planned 3D phase; fetched and cached GraphQL data with Apollo Client.",
       "Containerised the backend and frontend with multi-stage Docker builds (standalone Next.js output, non-root user, health check); production runs on a DigitalOcean Droplet behind nginx with Let's Encrypt TLS.",
       "Added Stripe Checkout for the appointment confirmation fee and handled its signature-verified completion and expiration webhooks, updating appointment payment states and notifying patients of successful confirmations.",
       "Developed and maintained a backend test suite of 413 Jest unit tests across 48 suites, alongside integration tests against PostgreSQL and Redis containers, plus Playwright end-to-end tests.",
@@ -56,9 +56,9 @@ export const experience: Experience[] = [
   {
     title: "Frontend Developer",
     company: "Predict Galore",
-    start: "Feb 2025",
-    end: "Aug 2025",
-    summary: "Sports prediction platform: admin backoffice and user-facing site.",
+    start: "Apr 2025",
+    end: "Apr 2026",
+    summary: "Remote contract. Sports prediction platform: admin backoffice and user-facing site.",
     highlights: [
       "Built the admin backoffice and the user-facing prediction site for a sports prediction platform with Next.js, React, TypeScript and Material UI.",
       "Built multi-step prediction and role-based user management forms (admin, editor, viewer) validated with React Hook Form and Zod.",
