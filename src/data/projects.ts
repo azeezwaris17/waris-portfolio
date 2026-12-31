@@ -116,8 +116,7 @@ export const projects: Project[] = [
       "Chakra UI",
     ],
     badge: "Wellness",
-    url: "https://lumina-well.vercel.app/",
-    repo: "https://github.com/azeezwaris17/lumina_well",
+    url: "https://lumina-well.vercel.app/",
   },
   {
     slug: "timsan-camps",
