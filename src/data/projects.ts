@@ -137,6 +137,6 @@ export const projects: Project[] = [
     ],
     badge: "Event",
     url: "https://tcac-sw-2026.vercel.app",
-    repo: "https://github.com/TIMSAN-SOUTHWEST/TCAC-SW-WEBSITE",
+    repo: "https://github.com/azeezwaris17/toycac24v2",
   },
 ];
