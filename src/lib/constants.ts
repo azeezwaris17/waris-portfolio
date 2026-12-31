@@ -10,7 +10,7 @@ export const SITE = {
   email: "azeezwaris17@gmail.com",
   location: "Lagos, Nigeria",
   github: "https://github.com/azeezwaris17",
-  linkedin: "https://www.linkedin.com/in/waris-azeez-134523216",
+  linkedin: "https://www.linkedin.com/in/waris-olakuleyin-azeez",
 } as const;
 
 /** CV versions offered by the hero "Download CV" menu. Files live in public/files. */
